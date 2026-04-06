@@ -1,0 +1,36 @@
+Vivek Billa - CIST 039
+
+Enter integer #1 (0 to exit):	1
+Enter integer #2:		2
+Enter integer #3:		3
+Enter integer #4:		4
+Enter integer #5:		5
+Enter integer #6:		6
+
+The result is: 9
+
+Enter integer #1 (0 to exit):	6
+Enter integer #2:		5
+Enter integer #3:		4
+Enter integer #4:		3
+Enter integer #5:		2
+Enter integer #6:		1
+
+The result is: 19
+
+Enter integer #1 (0 to exit):	12
+Enter integer #2:		14
+Enter integer #3:		6
+Enter integer #4:		11
+Enter integer #5:		5
+Enter integer #6:		-30
+
+The result is: 78
+
+Enter integer #1 (0 to exit):	0
+
+
+------------------
+(program exited with code: 0)
+Press return to continue
+

@@ -1,0 +1,208 @@
+ARM GAS  JumpDecode.s 			page 1
+ARM Jump Decoding
+Data Section
+   1              	@ Program 4
+   2              	@ JumpDecode.s
+   3              	@ Vivek Billa
+   4              	@ 10-10-2022
+   5              	@ CIST 039
+   6              	.PSIZE 50, 100
+   7              	.TITLE		"ARM Jump Decoding"
+   8              	.SBTTL		"Data Section"	
+   9              	
+  10              	
+  11              	.DATA
+  12 0000 56697665 	courseSTR:		.ASCIZ	"Vivek Billa\t\t\tCIST 039\n"
+  12      6B204269 
+  12      6C6C6109 
+  12      09094349 
+  12      53542030 
+  13 0018 54686973 	pgmSTR:			.ASCIZ	"This program will Decode a subset of ARM instructions\n"
+  13      2070726F 
+  13      6772616D 
+  13      2077696C 
+  13      6C204465 
+  14 004f 41646472 	titleSTR:		.ASCIZ	"Address\t\tM Language\tInstruction"
+  14      65737309 
+  14      094D204C 
+  14      616E6775 
+  14      61676509 
+  15              	
+  16              	
+  17 006f 30782530 	printSTR:		.ASCIZ	"0x%08X\t%08X\t"
+  17      38580925 
+  17      30385809 
+  17      00
+  18 007c 093C252B 	printBranchOff:	.STRING	"\t<%+d>"
+  18      643E00
+  19              	
+  20 0083 257300   	printSTRing:	.STRING	"%s"
+  21              	
+  22              	/* STRINGS for Opcode		*/
+  23 0086 554E4B4E 	unknownIns:		.STRING "UNKNOWN INSTRUCTION"
+  23      4F574E20 
+  23      494E5354 
+  23      52554354 
+  23      494F4E00 
+  24              	
+  25              	/*
+  26              		Opcode Strings for Brank / Branch and Link InSTRuctions...4 bytes each
+  27              	*/
+ARM GAS  JumpDecode.s 			page 2
+ARM Jump Decoding
+Data Section
+  28              	
+  29              	branchMnemonics:
+  30              	//			Null Terminate Label with Space (4 Bytes...HINT!)			
+  31 009a 45512000 				.STRING	"EQ "	// 0000		- Bit vales in CC field
+  32 009e 4E452000 				.STRING	"NE "	// 0001
+  33 00a2 43532000 				.STRING	"CS "	// 0010
+  34 00a6 43432000 				.STRING	"CC "	// 0011
+  35 00aa 4D492000 				.STRING	"MI "	// 0100
+  36 00ae 504C2000 				.STRING	"PL "	// 0101
+  37 00b2 56532000 				.STRING	"VS "	// 0110
+  38 00b6 56432000 				.STRING	"VC " 	// 0111
+  39 00ba 48492000 				.STRING	"HI "	// 1000
+  40 00be 4C532000 				.STRING	"LS "	// 1001
+  41 00c2 47452000 				.STRING	"GE "	// 1010
+  42 00c6 4C542000 				.STRING	"LT "	// 1011
+  43 00ca 47542000 				.STRING	"GT "	// 1100
+  44 00ce 4C452000 				.STRING	"LE "	// 1101
+  45 00d2 20202000 				.STRING	"   "	// 1110		// Just a Branch B / BL
+  46 00d6 78782000 				.STRING	"xx "	// 1111		// Reserved, never use
+  47              	
+  48              	/*
+  49              	shiftInSTRuctionCC	=28
+  50              	maskInSTRuctionCC	=0b1111
+  51              	
+  52              	shiftLinkFlag		=24
+  53              	
+  54              	shiftMajorOpcode	= 25
+  55              	maskMajorOpcode		= 0b0000111
+  56              	*/
+  57              	
+  58              	
+  59              								
+  60              	.EJECT			// Form feed / New Page
+ARM GAS  JumpDecode.s 			page 3
+ARM Jump Decoding
+The Code for the Program
+  61              	.SBTTL		"The Code for the Program"
+  62              	.TEXT
+  63              	.GLOBAL	main
+  64              	
+  65              	main:
+  66 0000 10D04DE2 		SUB		SP, SP, #16
+  67 0004 0C608DE5 		STR		R6, [SP, #12]
+  68 0008 08508DE5 		STR		R5, [SP, #8]
+  69 000c 04408DE5 		STR		R4, [SP, #4]
+  70 0010 00E08DE5 		STR		LR, [SP, #0]
+  71              	
+  72              	
+  73 0014 14019FE5 		LDR		R0, =courseSTR		/*Class Title*/ 
+  74 0018 FEFFFFEB 		BL		puts
+  75              		
+  76 001c 10019FE5 		LDR		R0, =pgmSTR		/*The Program Title*/ 
+  77 0020 FEFFFFEB 		BL		puts
+  78              		
+  79 0024 0C019FE5 		LDR		R0, =titleSTR	// Column header
+  80 0028 FEFFFFEB 		BL		puts
+  81              		
+  82 002c 08519FE5 		LDR		R5, =TestCodeToDecode	
+  83 0030 0040A0E3 		MOV		R4, #0			// Loop Counter and Index
+  84              	LOOP:
+  85 0034 04019FE5 		LDR		R0, =printSTR
+  86 0038 041185E0 		ADD		R1, R5, R4, LSL #2
+  87 003c 042195E7 		LDR		R2, [R5, R4, LSL #2]
+  88 0040 0260A0E1 		MOV		R6, R2
+  89 0044 FEFFFFEB 		BL		printf
+  90 0048 0E0406E2 		AND		R0, R6, #0b111 << 25
+  91 004c 0A0450E3 		CMP		R0, #0b101 << 25
+  92 0050 1100001A 		BNE		notBranchInstruction
+  93              		
+  94              	BranchInstruction:
+  95 0054 4200A0E3 		MOV		R0, #'B'
+  96 0058 FEFFFFEB 		BL		putchar
+  97 005c 010406E2 		AND		R0, R6, #1<<24
+  98 0060 010450E3 		CMP		R0, #1<<24
+  99 0064 0100001A 		BNE		CCCode
+ 100              	
+ 101              	LINK:
+ 102 0068 4C00A0E3 		MOV		R0, #'L'
+ 103 006c FEFFFFEB 		BL		putchar
+ 104              	
+ 105              	CCCode:
+ 106 0070 CC009FE5 		LDR 	R0, =branchMnemonics
+ 107 0074 261EA0E1 		LSR		R1, R6, #28
+ARM GAS  JumpDecode.s 			page 4
+ARM Jump Decoding
+The Code for the Program
+ 108 0078 011180E0 		ADD		R1, R0, R1, LSL #2
+ 109 007c C4009FE5 		LDR		R0, =printSTRing
+ 110              	
+ 111 0080 FEFFFFEB 		BL		printf
+ 112              	
+ 113              	OFFSET:
+ 114 0084 0614A0E1 		LSL		R1, R6, #8
+ 115 0088 4113A0E1 		ASR		R1, R1, #6
+ 116 008c 081081E2 		ADD		R1, R1, #8
+ 117 0090 B4009FE5 		LDR		R0, =printBranchOff
+ 118 0094 FEFFFFEB 		BL		printf
+ 119 0098 010000EA 		B		LoopNext
+ 120              	
+ 121              	notBranchInstruction:
+ 122 009c AC009FE5 		LDR		R0, =unknownIns
+ 123 00a0 FEFFFFEB 		BL		printf
+ 124              	
+ 125              	LoopNext:
+ 126 00a4 0A00A0E3 		MOV		R0, #'\n'
+ 127 00a8 FEFFFFEB 		BL		putchar
+ 128              	
+ 129 00ac 014084E2 		ADD		R4, R4, #1
+ 130 00b0 140054E3 		CMP		R4, #20		// Read 20 Instructions
+ 131 00b4 DEFFFFBA 		BLT		LOOP
+ 132              	
+ 133              	ProgramExit:	
+ 134 00b8 00E09DE5 		LDR		LR, [SP, #0]
+ 135 00bc 04409DE5 		LDR		R4, [SP, #4]
+ 136 00c0 08509DE5 		LDR		R5, [SP, #8]
+ 137 00c4 0C609DE5 		LDR		R6, [SP, #12]
+ 138 00c8 10D08DE2 		ADD		SP, SP, #16
+ 139              		
+ 140 00cc 0000A0E3 		MOV		R0,#0			// Return Code of 0	
+ 141 00d0 1EFF2FE1 		BX		LR
+ 142              		
+ 143              		
+ 144              	TestCodeToDecode:
+ 145 00d4 0F00000A 		BEQ		T2
+ 146 00d8 FDFFFF1B 		BLNE	TestCodeToDecode
+ 147 00dc 0D00004A 		BMI		T2
+ 148 00e0 0210A0E1 		MOV		R1, R2
+ 149 00e4 0B00005B 		BLPL	T2
+ 150 00e8 0A00002A 		BCS		T2
+ 151 00ec F8FFFF8B 		BLHI	TestCodeToDecode
+ 152 00f0 0800009A 		BLS		T2
+ 153 00f4 070000CB 		BLGT	T2
+ 154 00f8 060000AA 		BGE		T2
+ARM GAS  JumpDecode.s 			page 5
+ARM Jump Decoding
+The Code for the Program
+ 155 00fc 41424344 		.ASCII	"ABCD"
+ 156 0100 0400003B 		BLCC	T2
+ 157 0104 0300006A 		BVS		T2
+ 158 0108 0200007B 		BLVC	T2
+ 159 010c 010000DA 		BLE		T2
+ 160 0110 000000EA 		B		T2
+ 161 0114 EEFFFFEB 		BL		TestCodeToDecode
+ 162              	T2:
+ 163 0118 C93315E0 		ANDS	R3, R5, R9, ASR	#7
+ 164 011c 070055E1 		CMP		R5, r7
+ 165 0120 190056E3 		CMP		R6, #25
+ 166              	
+ 167 0124 0D007BE1 		CMN		R11, R13
+ 168 0128 020087E0 		ADD		R0,R7,R2
+ 169 012c 0AB08CE1 		ORR		R11,R12,R10
+ 169      00000000 
+ 169      18000000 
+ 169      4F000000 
+ 169      D4000000 

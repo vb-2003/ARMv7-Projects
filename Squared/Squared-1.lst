@@ -1,0 +1,58 @@
+ARM GAS  squared.s 			page 1
+
+
+   1              	.data
+   2 0000 01000000 	tempRet:		.WORD 1
+   3 0004 01000000 	tempR4:			.WORD 1
+   4              	
+   5 0008 56697665 	nameString:		.ASCIZ "Vivek Billa - CIST 039"
+   5      6B204269 
+   5      6C6C6120 
+   5      2D204349 
+   5      53542030 
+   6 001f 0A4E756D 	labelString:	.ASCIZ "\nNumber\t Squared"
+   6      62657209 
+   6      20537175 
+   6      61726564 
+   6      00
+   7 0030 25640920 	printStr:		.ASCIZ "%d\t %d\n"
+   7      25640A00 
+   8              	
+   9              	.TEXT
+  10              	.GLOBAL main
+  11              	.FUNC main
+  12              	
+  13              	main:
+  14 0000 50C09FE5 			LDR		R12, = tempRet
+  15 0004 00E08CE5 			STR		LR, [R12]
+  16 0008 4CC09FE5 			LDR		R12, = tempR4
+  17 000c 00408CE5 			STR		R4, [R12]
+  18              			
+  19              			
+  20 0010 48009FE5 			LDR		R0, = nameString
+  21 0014 FEFFFFEB 			BL		puts
+  22 0018 44009FE5 			LDR		R0, = labelString
+  23 001c FEFFFFEB 			BL		puts
+  24 0020 0040A0E3 			MOV		R4, #0
+  25              	LOOP:
+  26 0024 0410A0E1 			MOV		R1, R4
+  27 0028 940402E0 			MUL		R2, R4, R4
+  28 002c 34009FE5 			LDR		R0, =printStr
+  29 0030 FEFFFFEB 			BL		printf
+  30 0034 014084E2 			ADD		R4, R4, #1
+  31 0038 630054E3 			CMP		R4, #99
+  32 003c F8FFFFDA 			BLE		LOOP
+  33              			
+  34              	END:
+  35              			
+  36 0040 10C09FE5 			LDR		R12, = tempRet
+  37 0044 00E09CE5 			LDR		LR, [R12]
+  38 0048 0CC09FE5 			LDR		R12, = tempR4
+  39 004c 00409CE5 			LDR		R4, [R12]
+  40              			
+  41 0050 0000A0E3 			MOV		R0, #0
+  42 0054 1EFF2FE1 			BX		LR
+  42      00000000 
+  42      04000000 
+  42      08000000 
+  42      1F000000 

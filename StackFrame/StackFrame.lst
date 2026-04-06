@@ -1,0 +1,165 @@
+ARM GAS  StackFrame.s 			page 1
+
+
+   1              	.data
+   2              	
+   3 0000 56697665 	nameString:	.ASCIZ "Vivek Billa - CIST 039"
+   3      6B204269 
+   3      6C6C6120 
+   3      2D204349 
+   3      53542030 
+   4 0017 00       				.balign 8
+   5 0018 00000000 	int1:		.SKIP 4
+   6 001c 00000000 	int2:		.SKIP 4
+   7 0020 00000000 	int3:		.SKIP 4
+   8 0024 00000000 	int4:		.SKIP 4
+   9 0028 00000000 	int5:		.SKIP 4
+  10 002c 00000000 	int6:		.SKIP 4
+  11              				.balign 8
+  12 0030 256400   	intFMT:		.string "%d"
+  13 0033 0A0A456E 	askString1:	.ASCIZ "\n\nEnter integer #1 (0 to exit):\t"
+  13      74657220 
+  13      696E7465 
+  13      67657220 
+  13      23312028 
+  14 0054 456E7465 	askString2:	.ASCIZ "Enter integer #2:\t\t"
+  14      7220696E 
+  14      74656765 
+  14      72202332 
+  14      3A090900 
+  15 0068 456E7465 	askString3:	.ASCIZ "Enter integer #3:\t\t"
+  15      7220696E 
+  15      74656765 
+  15      72202333 
+  15      3A090900 
+  16 007c 456E7465 	askString4:	.ASCIZ "Enter integer #4:\t\t"
+  16      7220696E 
+  16      74656765 
+  16      72202334 
+  16      3A090900 
+  17 0090 456E7465 	askString5:	.ASCIZ "Enter integer #5:\t\t"
+  17      7220696E 
+  17      74656765 
+  17      72202335 
+  17      3A090900 
+  18 00a4 456E7465 	askString6:	.ASCIZ "Enter integer #6:\t\t"
+  18      7220696E 
+  18      74656765 
+  18      72202336 
+  18      3A090900 
+  19 00b8 0A546865 	string:		.ASCIZ "\nThe result is: %d"
+  19      20726573 
+  19      756C7420 
+  19      69733A20 
+  19      256400
+  20              	
+  21              	
+  22              	.TEXT
+  23              	.GLOBAL main
+  24              	.FUNC main
+  25              	
+ARM GAS  StackFrame.s 			page 2
+
+
+  26              	main:
+  27 0000 00482DE9 			STMDB	SP!, {FP, LR}
+  28 0004 0DB0A0E1 			MOV		FP, SP
+  29              	
+  30 0008 00019FE5 			LDR		R0, =nameString
+  31 000c FEFFFFEB 			BL		printf
+  32              			
+  33              	LOOP:
+  34 0010 FC009FE5 	LDR		R0, =askString1
+  35 0014 FEFFFFEB 			BL		printf
+  36 0018 F8109FE5 			LDR		R1, =int1
+  37 001c F8009FE5 			LDR		R0, =intFMT
+  38 0020 FEFFFFEB 			BL		scanf
+  39 0024 ECC09FE5 			LDR		R12, =int1
+  40 0028 00009CE5 			LDR		R0, [R12]
+  41 002c 000050E3 			CMP		R0, #0
+  42 0030 2800000A 			BEQ		DONE
+  43              			
+  44 0034 E4009FE5 			LDR		R0, =askString2
+  45 0038 FEFFFFEB 			BL		printf
+  46              			
+  47 003c E0109FE5 			LDR		R1, =int2
+  48 0040 D4009FE5 			LDR		R0, =intFMT
+  49 0044 FEFFFFEB 			BL		scanf
+  50              				
+  51 0048 D8009FE5 			LDR		R0, =askString3
+  52 004c FEFFFFEB 			BL		printf
+  53              			
+  54 0050 D4109FE5 			LDR		R1, =int3
+  55 0054 C0009FE5 			LDR		R0, =intFMT
+  56 0058 FEFFFFEB 			BL		scanf
+  57              			
+  58 005c CC009FE5 			LDR		R0, =askString4
+  59 0060 FEFFFFEB 			BL		printf
+  60              			
+  61 0064 C8109FE5 			LDR		R1, =int4
+  62 0068 AC009FE5 			LDR		R0, =intFMT
+  63 006c FEFFFFEB 			BL		scanf
+  64              			
+  65 0070 C0009FE5 			LDR		R0, =askString5
+  66 0074 FEFFFFEB 			BL		printf
+  67              			
+  68 0078 BC109FE5 			LDR		R1, =int5
+  69 007c 98009FE5 			LDR		R0, =intFMT
+  70 0080 FEFFFFEB 			BL		scanf
+  71              			
+  72 0084 B4009FE5 			LDR		R0, =askString6
+  73 0088 FEFFFFEB 			BL		printf
+  74              			
+  75 008c B0109FE5 			LDR		R1, =int6
+  76 0090 84009FE5 			LDR		R0, =intFMT
+  77 0094 FEFFFFEB 			BL		scanf
+  78              			
+  79 0098 78C09FE5 			LDR		R12, =int1
+  80 009c 10009CE5 			LDR		R0, [R12, #16]
+  81 00a0 14109CE5 			LDR		R1, [R12, #20]
+  82 00a4 08D04DE2 			SUB		SP, SP, #8
+ARM GAS  StackFrame.s 			page 3
+
+
+  83 00a8 00008DE5 			STR		R0, [SP, #0]
+  84 00ac 04108DE5 			STR		R1, [SP, #4]
+  85 00b0 00009CE5 			LDR		R0, [R12]
+  86 00b4 04109CE5 			LDR		R1, [R12, #4]
+  87 00b8 08209CE5 			LDR		R2, [R12, #8]
+  88 00bc 0C309CE5 			LDR		R3, [R12, #12]
+  89 00c0 070000EB 			BL		ADD5SUB1
+  90 00c4 08D08DE2 			ADD		SP, SP, #8
+  91 00c8 0010A0E1 			MOV		R1, R0
+  92 00cc 74009FE5 			LDR		R0, =string
+  93 00d0 FEFFFFEB 			BL		printf
+  94 00d4 CDFFFFEA 			B		LOOP
+  95              	DONE:
+  96 00d8 0048BDE8 			LDMIA	SP!, {FP, LR}
+  97 00dc 0000A0E3 			MOV		R0, #0
+  98 00e0 1EFF2FE1 			BX		LR
+  99              	
+ 100              	ADD5SUB1:
+ 101              			
+ 102              			/*
+ 103              			Calculates and returns int1+int2+int3+int4+int5-int6
+ 104              			Inputs: R0:int1, R1:int2, R2:int3, R3:int4, [FP, #8]:int5, [FP, #12]:int6
+ 105              			Outputs: R0:int1+int2+int3+int4+int5-int6
+ 106              			*/
+ 107              			
+ 108 00e4 00482DE9 			STMDB	SP!, {FP, LR}
+ 109 00e8 0DB0A0E1 			MOV		FP, SP
+ 110              			
+ 111 00ec 010080E0 			ADD		R0, R0, R1
+ 112 00f0 032082E0 			ADD		R2, R2, R3
+ 113 00f4 020080E0 			ADD		R0, R0, R2
+ 114 00f8 08109BE5 			LDR		R1, [FP,#8]
+ 115 00fc 010080E0 			ADD		R0, R0, R1
+ 116 0100 0C109BE5 			LDR		R1, [FP, #12]
+ 117 0104 010040E0 			SUB		R0, R0, R1
+ 118              			
+ 119 0108 0048BDE8 			LDMIA	SP!, {FP, LR}
+ 120 010c 1EFF2FE1 			BX		LR
+ 120      00000000 
+ 120      33000000 
+ 120      18000000 
+ 120      30000000 

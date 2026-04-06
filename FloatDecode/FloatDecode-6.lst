@@ -1,0 +1,149 @@
+ARM GAS  FloatDecode.s 			page 1
+
+
+   1              	.data
+   2 0000 56697665 	nameString:	.ASCIZ "Vivek Billa - CIST 039"
+   2      6B204269 
+   2      6C6C6120 
+   2      2D204349 
+   2      53542030 
+   3 0017 00       				.balign 8
+   4 0018 00000000 	fltInput:	.SKIP 4
+   5 001c 00000000 				.balign 8
+   6 0020 256600   	fltFMT:		.string "%f"
+   7 0023 0A0A456E 	askString:	.ASCIZ "\n\nEnter the single precision floation point value (0 to exit):"
+   7      74657220 
+   7      74686520 
+   7      73696E67 
+   7      6C652070 
+   8 0062 54686520 	string1:	.ASCIZ "The initial value is:\t	"
+   8      696E6974 
+   8      69616C20 
+   8      76616C75 
+   8      65206973 
+   9 007a 0A546865 	string2:	.ASCIZ "\nThe value squared is:\t	"
+   9      2076616C 
+   9      75652073 
+   9      71756172 
+   9      65642069 
+  10 0093 0A546865 	string3:	.ASCIZ "\nThe root of the value is:	"
+  10      20726F6F 
+  10      74206F66 
+  10      20746865 
+  10      2076616C 
+  11 00af 2B312E00 	plus:		.ASCIZ "+1."
+  12 00b3 2D312E00 	minus:		.ASCIZ "-1."
+  13 00b7 20452564 	exponent:	.ASCIZ " E%d"
+  13      00
+  14              	
+  15              	.TEXT
+  16              	.GLOBAL main
+  17              	.FUNC main
+  18              	
+  19              	main:
+  20 0000 10402DE9 			STMDB	SP!, {R4, LR}
+  21 0004 018A2DED 			VSTMDB	SP!, {S16}
+  22              			
+  23              			
+  24              			
+  25 0008 EC009FE5 			LDR		R0, =nameString
+  26 000c FEFFFFEB 			BL		printf
+  27              	LOOP1:
+  28 0010 E8009FE5 			LDR		R0, =askString
+  29 0014 FEFFFFEB 			BL		printf
+  30              			
+  31 0018 E4109FE5 			LDR		R1, =fltInput
+  32 001c E4009FE5 			LDR		R0, =fltFMT
+  33 0020 FEFFFFEB 			BL		scanf
+  34 0024 D8409FE5 			LDR		R4, =fltInput
+  35 0028 008A94ED 			VLDR.32	S16, [R4]
+  36              			
+ARM GAS  FloatDecode.s 			page 2
+
+
+  37 002c 100A18EE 			VMOV	R0, S16
+  38 0030 000050E3 			CMP		R0, #0
+  39 0034 1100000A 			BEQ		DONE
+  40              			
+  41 0038 CC009FE5 			LDR		R0, =string1
+  42 003c FEFFFFEB 			BL		printf
+  43 0040 100A18EE 			VMOV	R0, S16
+  44 0044 110000EB 			BL		PRINTNUM
+  45              	
+  46 0048 C0009FE5 			LDR		R0, =string2
+  47 004c FEFFFFEB 			BL		printf
+  48 0050 080A68EE 			VMUL.F32	S1, S16, S16
+  49 0054 900A10EE 			VMOV	R0, S1
+  50 0058 0C0000EB 			BL		PRINTNUM
+  51              			
+  52 005c 100A18EE 			VMOV	R0, S16
+  53 0060 000050E3 			CMP		R0, #0
+  54 0064 E9FFFF4A 			BMI		LOOP1
+  55 0068 A4009FE5 			LDR		R0, =string3
+  56 006c FEFFFFEB 			BL		printf
+  57 0070 C88AB1EE 			VSQRT.F32	S16, S16
+  58 0074 100A18EE 			VMOV	R0, S16
+  59 0078 040000EB 			BL		PRINTNUM
+  60 007c E3FFFFEA 			B		LOOP1
+  61              	DONE:
+  62 0080 018ABDEC 			VLDMIA	SP!, {S16}
+  63 0084 1040BDE8 			LDMIA	SP!, {R4, LR}
+  64 0088 0000A0E3 			MOV		R0, #0
+  65 008c 1EFF2FE1 			BX		LR
+  66              	PRINTNUM:
+  67              		/*
+  68              		Prints a floating point number in scientific notation
+  69              	
+  70              		Input: Parameters
+  71              			R0	Floating point bits
+  72              		
+  73              		Output: Return Values:
+  74              			None
+  75              		*/
+  76 0090 70402DE9 			STMDB	SP!, {R4, R5, R6, LR}
+  77              			
+  78 0094 0040B0E1 			MOVS	R4, R0
+  79 0098 0200004A 			BMI		PRINT_MINUS
+  80 009c 74009FE5 			LDR		R0, =plus
+  81 00a0 FEFFFFEB 			BL		printf
+  82 00a4 010000EA 			B		PRINT_BINARY
+  83              			
+  84              	PRINT_MINUS:
+  85 00a8 6C009FE5 			LDR		R0, =minus
+  86 00ac FEFFFFEB 			BL		printf
+  87              	
+  88              	PRINT_BINARY:
+  89 00b0 8454A0E1 			LSL		R5, R4, #9
+  90 00b4 0060A0E3 			MOV		R6, #0
+  91              			
+  92              	LOOP:
+  93 00b8 8550B0E1 			LSLS	R5, R5, #1
+ARM GAS  FloatDecode.s 			page 3
+
+
+  94 00bc 0200002A 			BCS		PRINT_A_ONE
+  95 00c0 3000A0E3 			MOV		R0, #'0'
+  96 00c4 FEFFFFEB 			BL		putchar
+  97 00c8 010000EA 			B		NEXT
+  98              	PRINT_A_ONE:
+  99 00cc 3100A0E3 			MOV		R0, #'1'
+ 100 00d0 FEFFFFEB 			BL		putchar
+ 101              	
+ 102              	NEXT:
+ 103 00d4 016086E2 			ADD		R6, #1
+ 104 00d8 160056E3 			CMP		R6, #22
+ 105 00dc F5FFFFDA 			BLE		LOOP
+ 106              				
+ 107              	END:
+ 108 00e0 8410A0E1 			LSL		R1, R4, #1
+ 109 00e4 211CA0E1 			LSR		R1, R1, #24
+ 110 00e8 7F1041E2 			SUB		R1, R1, #127
+ 111 00ec 2C009FE5 			LDR		R0, =exponent
+ 112 00f0 FEFFFFEB 			BL		printf
+ 113              			
+ 114 00f4 7040BDE8 			LDMIA	SP!, {R4, R5, R6, LR}
+ 115 00f8 1EFF2FE1 			BX		LR
+ 115      00000000 
+ 115      23000000 
+ 115      18000000 
+ 115      20000000 

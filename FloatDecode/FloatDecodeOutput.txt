@@ -1,0 +1,54 @@
+Vivek Billa - CIST 039
+
+Enter the single precision floation point value (0 to exit):1
+The initial value is:		+1.00000000000000000000000 E0
+The value squared is:		+1.00000000000000000000000 E0
+The root of the value is:	+1.00000000000000000000000 E0
+
+Enter the single precision floation point value (0 to exit):12
+The initial value is:		+1.10000000000000000000000 E3
+The value squared is:		+1.00100000000000000000000 E7
+The root of the value is:	+1.10111011011001111010111 E1
+
+Enter the single precision floation point value (0 to exit):123
+The initial value is:		+1.11101100000000000000000 E6
+The value squared is:		+1.11011000110010000000000 E13
+The root of the value is:	+1.01100010111001011010110 E3
+
+Enter the single precision floation point value (0 to exit):65.55
+The initial value is:		+1.00000110001100110011010 E6
+The value squared is:		+1.00001100100011001101100 E12
+The root of the value is:	+1.00000011000101001101101 E3
+
+Enter the single precision floation point value (0 to exit):30
+The initial value is:		+1.11100000000000000000000 E4
+The value squared is:		+1.11000010000000000000000 E9
+The root of the value is:	+1.01011110100010101101111 E2
+
+Enter the single precision floation point value (0 to exit):-1
+The initial value is:		-1.00000000000000000000000 E0
+The value squared is:		+1.00000000000000000000000 E0
+
+Enter the single precision floation point value (0 to exit):-10
+The initial value is:		-1.01000000000000000000000 E3
+The value squared is:		+1.10010000000000000000000 E6
+
+Enter the single precision floation point value (0 to exit):-9.8
+The initial value is:		-1.00111001100110011001101 E3
+The value squared is:		+1.10000000001010001111011 E6
+
+Enter the single precision floation point value (0 to exit):-3.1415
+The initial value is:		-1.10010010000111001010110 E1
+The value squared is:		+1.00111011110011110000100 E3
+
+Enter the single precision floation point value (0 to exit):-1000
+The initial value is:		-1.11110100000000000000000 E9
+The value squared is:		+1.11101000010010000000000 E19
+
+Enter the single precision floation point value (0 to exit):0
+
+
+------------------
+(program exited with code: 0)
+Press return to continue
+
